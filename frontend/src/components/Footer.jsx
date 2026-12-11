@@ -1,0 +1,30 @@
+export default function Footer() {
+  return (
+    <footer className="bg-emerald-950 text-emerald-200 mt-16 border-t border-emerald-800">
+      <div className="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-8 text-sm">
+        <div>
+          <h3 className="text-white font-bold text-base mb-2">PRM Mojosongo Utara</h3>
+          <p className="text-emerald-300 leading-relaxed">
+            Pimpinan Ranting Muhammadiyah Mojosongo Utara, Cabang Jebres, Daerah Kota Surakarta.
+            Gerakan dakwah Islam berkemajuan untuk kemaslahatan umat.
+          </p>
+        </div>
+        <div>
+          <h3 className="text-white font-bold text-base mb-2">Sekretariat</h3>
+          <p className="text-emerald-300">Kelurahan Mojosongo, Kec. Jebres, Kota Surakarta, Jawa Tengah</p>
+        </div>
+        <div>
+          <h3 className="text-white font-bold text-base mb-2">Tautan Cepat</h3>
+          <ul className="space-y-1 text-emerald-300">
+            <li><a href="/profil" className="hover:text-amber-300">Profil & Struktur Pengurus</a></li>
+            <li><a href="/program" className="hover:text-amber-300">Layanan & Program Kerja</a></li>
+            <li><a href="/kontak" className="hover:text-amber-300">Kirim Aspirasi Masyarakat</a></li>
+          </ul>
+        </div>
+      </div>
+      <div className="bg-emerald-950/80 border-t border-emerald-900 py-4 text-center text-xs text-emerald-400">
+        © {new Date().getFullYear()} Pimpinan Ranting Muhammadiyah Mojosongo Utara. All rights reserved.
+      </div>
+    </footer>
+  );
+}

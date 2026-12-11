@@ -1,0 +1,30 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import Home from './pages/Home';
+import Profil from './pages/Profil';
+import Program from './pages/Program';
+import Berita from './pages/Berita';
+import Agenda from './pages/Agenda';
+import Kontak from './pages/Kontak';
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+        <Navbar />
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/profil" element={<Profil />} />
+            <Route path="/program" element={<Program />} />
+            <Route path="/berita" element={<Berita />} />
+            <Route path="/agenda" element={<Agenda />} />
+            <Route path="/kontak" element={<Kontak />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </BrowserRouter>
+  );
+}
