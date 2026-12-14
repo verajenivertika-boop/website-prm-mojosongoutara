@@ -1,1 +1,50 @@
 @import "tailwindcss";
+
+/* Efek hover & tekan yang halus.
+   Nama kelas .hover-wiggle sengaja dipertahankan supaya halaman lain
+   (Profil, Program, Berita, Agenda, Kontak) ikut berubah tanpa diedit. */
+.hover-wiggle {
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.3s ease,
+              background-color 0.3s ease,
+              border-color 0.3s ease,
+              color 0.3s ease;
+}
+
+.hover-wiggle:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px -8px rgba(5, 150, 105, 0.35);
+}
+
+.hover-wiggle:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 4px 10px -4px rgba(5, 150, 105, 0.3);
+}
+
+.hover-wiggle:focus-visible {
+  outline: 3px solid #fcd34d;
+  outline-offset: 3px;
+}
+
+/* Badge melayang pelan (dipertahankan untuk halaman lain yang memakainya) */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-float {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hormati pengguna yang mematikan animasi di perangkatnya */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hover-wiggle,
+  .hover-wiggle:hover,
+  .hover-wiggle:active { transition: none; transform: none; }
+  .animate-float { animation: none; }
+}
