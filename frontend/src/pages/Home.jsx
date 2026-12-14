@@ -2,6 +2,23 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
 
+// Ganti dengan foto dari PRM nanti, misalnya:
+// import heroImage from '../assets/hero-prm.jpg';
+// const HERO_IMAGE = heroImage;
+const HERO_IMAGE =
+  'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1920&q=80';
+
+// Efek tombol & kartu: naik halus saat di-hover, menyusut saat ditekan.
+const smooth =
+  'transition-all duration-300 ease-out hover:-translate-y-1 active:translate-y-0 active:scale-95 motion-reduce:transition-none motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/70';
+
+const ringkasan = [
+  { nilai: 'Pimpinan', ket: 'Struktur & Majelis', warna: 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200/70' },
+  { nilai: 'Dakwah', ket: 'Kajian & Pembinaan', warna: 'bg-amber-100 text-amber-800 hover:bg-amber-200/70' },
+  { nilai: 'AUM', ket: 'Sosial & Pendidikan', warna: 'bg-teal-100 text-teal-800 hover:bg-teal-200/70' },
+  { nilai: 'Surakarta', ket: 'Kec. Jebres', warna: 'bg-sky-100 text-sky-800 hover:bg-sky-200/70' },
+];
+
 export default function Home() {
   const [profil, setProfil] = useState(null);
   const [programs, setPrograms] = useState([]);
@@ -33,81 +50,139 @@ export default function Home() {
   }, []);
 
   if (loading) {
-    return <div className="max-w-6xl mx-auto px-4 py-20 text-center text-emerald-800">Memuat informasi PRM Mojosongo Utara...</div>;
+    return (
+      <div className="min-h-[60vh] flex flex-col items-center justify-center bg-emerald-50 px-4">
+        <div className="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mb-3"></div>
+        <p className="text-emerald-900 text-sm font-medium">Memuat informasi PRM Mojosongo Utara...</p>
+      </div>
+    );
   }
 
   return (
-    <div>
-      <section className="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white py-20 px-4">
-        <div className="max-w-6xl mx-auto">
-          <span className="inline-block bg-amber-400 text-emerald-950 text-xs font-bold px-3 py-1 rounded-full mb-4">
-            Muhammadiyah Ranting Mojosongo Utara • Surakarta
-          </span>
-          <h1 className="text-3xl md:text-5xl font-extrabold max-w-3xl leading-tight mb-4">
-            {profil?.nama || 'Pimpinan Ranting Muhammadiyah Mojosongo Utara'}
-          </h1>
-          <p className="text-emerald-100 max-w-2xl text-base md:text-lg mb-8 leading-relaxed">
-            {profil?.visi || 'Meneguhkan gerakan dakwah Islam berkemajuan, mencerahkan masyarakat, dan menguatkan amal usaha di wilayah Mojosongo Utara.'}
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <Link to="/profil" className="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-semibold px-6 py-3 rounded-lg shadow transition">
-              Kenali Profil & Pengurus
-            </Link>
-            <Link to="/program" className="border border-emerald-300 hover:bg-emerald-800 text-white font-semibold px-6 py-3 rounded-lg transition">
-              Lihat Program Kerja
-            </Link>
+    <div className="bg-gradient-to-b from-emerald-50 via-white to-amber-50/60 text-slate-800">
+      {/* Hero */}
+      <section className="relative min-h-[560px] flex items-center text-white overflow-hidden">
+        <img
+          src={HERO_IMAGE}
+          alt="Arsitektur masjid"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        {/* Overlay lebih tipis dan lebih hijau-cerah supaya foto tetap terlihat */}
+        <div className="absolute inset-0 bg-gradient-to-r from-emerald-700/85 via-emerald-600/60 to-teal-400/15"></div>
+
+        {/* pt-32 memberi ruang agar badge tidak tertutup navbar */}
+        <div className="relative z-10 max-w-6xl mx-auto px-6 pt-32 pb-24 w-full">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 bg-amber-300 text-emerald-950 text-sm font-bold px-4 py-1.5 rounded-full mb-5 shadow-md">
+              ✦ PRM Mojosongo Utara • Surakarta
+            </span>
+
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4 drop-shadow-sm">
+              {profil?.nama || 'Pimpinan Ranting Muhammadiyah Mojosongo Utara'}
+            </h1>
+
+            <p className="text-white/95 text-base sm:text-lg leading-relaxed mb-8">
+              {profil?.visi ||
+                'Meneguhkan gerakan dakwah Islam berkemajuan, mencerahkan masyarakat, dan menguatkan amal usaha di wilayah Mojosongo Utara.'}
+            </p>
+
+            <div className="flex flex-wrap gap-3.5">
+              <Link
+                to="/profil"
+                className={`${smooth} inline-flex items-center justify-center bg-amber-300 hover:bg-amber-200 hover:shadow-lg hover:shadow-amber-500/30 text-emerald-950 font-bold text-sm px-6 py-3 rounded-xl shadow-md`}
+              >
+                Profil & Pengurus
+              </Link>
+              <Link
+                to="/program"
+                className={`${smooth} inline-flex items-center justify-center bg-white/20 hover:bg-white/35 hover:shadow-lg backdrop-blur-sm border border-white/50 text-white font-semibold text-sm px-6 py-3 rounded-xl`}
+              >
+                Program Kerja
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto px-4 py-14">
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h2 className="text-2xl font-bold text-slate-800">Program Kerja & Layanan</h2>
-            <p className="text-slate-600 text-sm">Bidang gerakan dan pelayanan umat PRM Mojosongo Utara</p>
-          </div>
-          <Link to="/program" className="text-emerald-700 font-semibold text-sm hover:underline">
-            Semua Program →
-          </Link>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-6">
-          {programs.map((item) => (
-            <div key={item.id} className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm hover:shadow-md transition">
-              <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded">
-                {item.jadwal || 'Terjadwal'}
-              </span>
-              <h3 className="text-lg font-bold text-slate-800 mt-3 mb-2">{item.nama}</h3>
-              <p className="text-slate-600 text-sm line-clamp-3">{item.deskripsi}</p>
+      {/* Ringkasan */}
+      <section className="max-w-6xl mx-auto px-6 -mt-10 relative z-20">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {ringkasan.map((item) => (
+            <div
+              key={item.nilai}
+              className={`${smooth} cursor-pointer rounded-2xl p-4 sm:p-5 shadow-md hover:shadow-xl text-center ${item.warna}`}
+            >
+              <p className="text-lg sm:text-xl font-extrabold">{item.nilai}</p>
+              <p className="text-xs opacity-80 mt-0.5">{item.ket}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="bg-slate-100 py-14 px-4">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <h2 className="text-2xl font-bold text-slate-800">Agenda Kegiatan</h2>
-              <p className="text-slate-600 text-sm">Jadwal pengajian, musyawarah, dan kegiatan sosial</p>
+      {/* Program kerja */}
+      <section className="max-w-6xl mx-auto px-6 py-16">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <p className="text-sm font-semibold text-emerald-600 mb-1">Layanan umat</p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">Program Kerja Unggulan</h2>
+          </div>
+          <Link
+            to="/program"
+            className={`${smooth} text-sm font-semibold text-emerald-700 hover:text-emerald-500 px-3 py-1.5 rounded-lg hover:bg-emerald-100`}
+          >
+            Lihat semua program
+          </Link>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {programs.map((item) => (
+            <div
+              key={item.id}
+              className={`${smooth} cursor-pointer bg-white border-t-4 border-emerald-400 hover:border-amber-400 rounded-2xl p-6 shadow-md hover:shadow-xl flex flex-col justify-between`}
+            >
+              <div>
+                <span className="inline-block text-xs font-semibold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full mb-3">
+                  {item.jadwal || 'Terjadwal'}
+                </span>
+                <h3 className="text-lg font-bold text-slate-900 mb-2">{item.nama}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed line-clamp-3">{item.deskripsi}</p>
+              </div>
             </div>
-            <Link to="/agenda" className="text-emerald-700 font-semibold text-sm hover:underline">
-              Lihat Semua Agenda →
+          ))}
+        </div>
+      </section>
+
+      {/* Agenda */}
+      <section className="bg-gradient-to-br from-amber-50 via-white to-emerald-50 border-t border-amber-100 py-16 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-sm font-semibold text-amber-600 mb-1">Jadwal kegiatan</p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">Agenda Terdekat</h2>
+            </div>
+            <Link
+              to="/agenda"
+              className={`${smooth} text-sm font-semibold text-emerald-700 hover:text-emerald-500 px-3 py-1.5 rounded-lg hover:bg-emerald-100`}
+            >
+              Lihat semua agenda
             </Link>
           </div>
 
           {agendas.length === 0 ? (
-            <p className="text-slate-500 text-sm bg-white p-6 rounded-xl border border-slate-200">
-              Belum ada jadwal agenda terbaru yang dipublikasikan.
-            </p>
+            <div className="bg-white/80 p-8 rounded-2xl border border-amber-100 text-center text-slate-500 text-sm">
+              Belum ada agenda kegiatan terbaru.
+            </div>
           ) : (
             <div className="grid md:grid-cols-3 gap-6">
               {agendas.map((agenda) => (
-                <div key={agenda.id} className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-                  <p className="text-xs font-bold text-amber-600 mb-1">{agenda.tanggal}</p>
-                  <h3 className="font-bold text-slate-800 text-lg mb-2">{agenda.judul}</h3>
-                  <p className="text-sm text-slate-600 mb-2">📍 {agenda.lokasi}</p>
-                  <p className="text-sm text-slate-500 line-clamp-2">{agenda.deskripsi}</p>
+                <div
+                  key={agenda.id}
+                  className={`${smooth} cursor-pointer bg-white border-l-4 border-amber-400 hover:border-emerald-400 rounded-2xl p-6 shadow-md hover:shadow-xl`}
+                >
+                  <p className="text-xs font-bold text-amber-700 mb-1.5">{agenda.tanggal}</p>
+                  <h3 className="text-lg font-bold text-slate-900 mb-1.5">{agenda.judul}</h3>
+                  <p className="text-xs font-semibold text-emerald-700 mb-2">{agenda.lokasi}</p>
+                  <p className="text-sm text-slate-600 line-clamp-2 leading-relaxed">{agenda.deskripsi}</p>
                 </div>
               ))}
             </div>
