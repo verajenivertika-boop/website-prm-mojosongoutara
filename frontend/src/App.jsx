@@ -11,7 +11,7 @@ import Kontak from './pages/Kontak';
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+      <div className="min-h-screen flex flex-col bg-gradient-to-b from-emerald-50 via-white to-amber-50/60 text-slate-900">
         <Navbar />
         <main className="flex-1">
           <Routes>
