@@ -1,6 +1,41 @@
-
 import { useEffect, useState } from 'react';
 import api from '../services/api';
+
+const VISI_DEFAULT =
+  "Menjadi gerakan dakwah Islam yang berkemajuan, berlandaskan Al-Qur'an dan As-Sunnah, serta berkontribusi dalam mewujudkan masyarakat Islam yang sebenar-benarnya, berilmu, berakhlak mulia, dan berkemajuan.";
+
+const MISI_ITEMS = [
+  {
+    title: 'Mengembangkan Dakwah Islam',
+    description:
+      'Menyelenggarakan kegiatan dakwah dan kajian keislaman untuk meningkatkan pemahaman, keimanan, dan pengamalan ajaran Islam dalam kehidupan masyarakat.',
+  },
+  {
+    title: 'Meningkatkan Kualitas Keagamaan',
+    description:
+      'Membina warga dan masyarakat agar semakin dekat dengan Al-Qur\'an dan As-Sunnah melalui kegiatan pengajian, pendidikan, dan pembinaan keagamaan.',
+  },
+  {
+    title: 'Memperkuat Ukhuwah dan Persaudaraan',
+    description:
+      'Membangun hubungan yang harmonis, saling peduli, dan saling membantu di antara anggota, simpatisan, dan masyarakat.',
+  },
+  {
+    title: 'Mengembangkan Kepedulian Sosial',
+    description:
+      'Mendorong kegiatan sosial dan kemanusiaan sebagai wujud nyata ajaran Islam yang membawa rahmat bagi seluruh alam.',
+  },
+  {
+    title: 'Membangun Kader dan Generasi Penerus',
+    description:
+      'Mendorong pembinaan generasi muda agar memiliki pemahaman agama, akhlak, wawasan, dan semangat berorganisasi.',
+  },
+  {
+    title: 'Memperkuat Tata Kelola Organisasi',
+    description:
+      'Mewujudkan organisasi yang aktif, amanah, tertib administrasi, transparan, dan mampu mengikuti perkembangan zaman.',
+  },
+];
 
 const strukturPengurus = {
   ketua: [
@@ -101,6 +136,9 @@ export default function Profil() {
     );
   }
 
+  const visiText = profil?.visi?.trim() || VISI_DEFAULT;
+  const misiText = profil?.misi?.trim();
+
   return (
     <div className="bg-[#f8f9f5] min-h-screen">
       <div className="max-w-7xl mx-auto px-6 py-12">
@@ -130,7 +168,7 @@ export default function Profil() {
                   Visi
                 </h3>
                 <p className="text-slate-700 text-sm leading-relaxed">
-                  {profil.visi}
+                  {visiText}
                 </p>
               </div>
 
@@ -138,9 +176,29 @@ export default function Profil() {
                 <h3 className="font-bold text-amber-900 mb-2">
                   Misi
                 </h3>
-                <p className="text-slate-700 text-sm leading-relaxed whitespace-pre-line">
-                  {profil.misi}
-                </p>
+                {misiText ? (
+                  <p className="text-slate-700 text-sm leading-relaxed whitespace-pre-line">
+                    {misiText}
+                  </p>
+                ) : (
+                  <ol className="space-y-3 text-sm text-slate-700">
+                    {MISI_ITEMS.map((item, idx) => (
+                      <li key={item.title} className="flex gap-2.5">
+                        <span className="font-bold text-amber-900 shrink-0">
+                          {idx + 1}.
+                        </span>
+                        <div>
+                          <p className="font-semibold text-slate-900">
+                            {item.title}
+                          </p>
+                          <p className="text-slate-600 leading-relaxed">
+                            {item.description}
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                )}
               </div>
 
             </div>
