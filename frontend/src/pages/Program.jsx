@@ -10,7 +10,7 @@ const PROGRAM_DEFAULT = [
     judul: 'Dakwah dan Kajian Keislaman',
     ringkasan: 'Pengajian rutin, kajian Al-Qur’an & Hadis, serta syiar Islam membumi.',
     deskripsi:
-      'Kegiatan dakwah menjadi salah satu pilar utama gerakan PRM Mojosongo Utara. Melalui pengajian rutin, kajian Al-Qur\'an dan Hadis, serta kegiatan keislaman lainnya, organisasi berupaya meningkatkan pemahaman dan pengamalan agama di tengah masyarakat.',
+      "Kegiatan dakwah menjadi salah satu pilar utama gerakan PRM Mojosongo Utara. Melalui pengajian rutin, kajian Al-Qur'an dan Hadis, serta kegiatan keislaman lainnya, organisasi berupaya meningkatkan pemahaman dan pengamalan agama di tengah masyarakat.",
     poin: ['Pengajian rutin warga', 'Kajian Al-Qur’an & Hadis', 'Syiar keislaman tematik'],
     featured: true,
     headerClass: 'from-emerald-900 via-emerald-800 to-teal-800',
@@ -171,7 +171,7 @@ export default function Program() {
 
     async function loadProgram() {
       try {
-        const res = await api.get('/program/');
+        const res = await api.get('/layanan/');
         const raw = Array.isArray(res.data)
           ? res.data
           : res.data?.results || [];
@@ -181,9 +181,13 @@ export default function Program() {
             const base = PROGRAM_DEFAULT[idx % PROGRAM_DEFAULT.length];
             return {
               ...base,
+              id: item.id ?? idx,
               kode: item.kode || base.kode,
               judul: item.judul || item.nama || base.judul,
               deskripsi: item.deskripsi || item.keterangan || base.deskripsi,
+              gambar: item.gambar || null,
+              jadwal: item.jadwal || null,
+              lokasi: item.lokasi || null,
             };
           });
           setItems(mapped);
@@ -315,7 +319,7 @@ export default function Program() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredItems.map((item) => (
                 <article
-                  key={`${item.kode}-${item.judul}`}
+                  key={`${item.id ?? item.kode}-${item.judul}`}
                   className={`group rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-1 hover:shadow-md ${item.ringClass}`}
                 >
                   <div
@@ -336,9 +340,25 @@ export default function Program() {
 
                   <div className="p-6 flex-1 flex flex-col justify-between gap-5">
                     <div className="space-y-3">
+                      {item.gambar && (
+                        <img
+                          src={item.gambar}
+                          alt={item.judul}
+                          className="w-full h-36 object-cover rounded-xl"
+                        />
+                      )}
+
                       <h3 className="text-lg font-extrabold text-emerald-950 group-hover:text-emerald-800 transition-colors">
                         {item.judul}
                       </h3>
+
+                      {(item.jadwal || item.lokasi) && (
+                        <p className="text-xs text-slate-500">
+                          {[item.jadwal, item.lokasi && `📍 ${item.lokasi}`]
+                            .filter(Boolean)
+                            .join(' • ')}
+                        </p>
+                      )}
 
                       <p className="text-sm text-slate-600 leading-relaxed">
                         {item.deskripsi}
@@ -401,7 +421,7 @@ export default function Program() {
       {/* MODAL DETAIL PROGRAM */}
       {selectedProgram && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4"
           onClick={() => setSelectedProgram(null)}
         >
           <div
@@ -430,6 +450,25 @@ export default function Program() {
             </div>
 
             <div className="p-6 space-y-5">
+              {selectedProgram.gambar && (
+                <img
+                  src={selectedProgram.gambar}
+                  alt={selectedProgram.judul}
+                  className="w-full h-48 object-cover rounded-2xl"
+                />
+              )}
+
+              {(selectedProgram.jadwal || selectedProgram.lokasi) && (
+                <p className="text-xs font-medium text-slate-500">
+                  {[
+                    selectedProgram.jadwal,
+                    selectedProgram.lokasi && `📍 ${selectedProgram.lokasi}`,
+                  ]
+                    .filter(Boolean)
+                    .join(' • ')}
+                </p>
+              )}
+
               <p className="text-sm text-slate-700 leading-relaxed">
                 {selectedProgram.deskripsi}
               </p>

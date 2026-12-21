@@ -1,8 +1,10 @@
+
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 
 const navLinks = [
   { to: '/', label: 'Beranda' },
+  { to: '/visi-misi', label: 'Visi & Misi' },
   { to: '/profil', label: 'Profil & Pengurus' },
   { to: '/program', label: 'Program Kerja' },
   { to: '/berita', label: 'Berita' },

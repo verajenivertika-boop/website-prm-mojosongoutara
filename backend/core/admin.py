@@ -16,6 +16,7 @@ class PengurusAdmin(admin.ModelAdmin):
 class LayananProgramAdmin(admin.ModelAdmin):
     list_display = ('nama', 'jadwal', 'lokasi')
     search_fields = ('nama',)
+    fields = ('nama', 'deskripsi', 'jadwal', 'lokasi', 'gambar')
 
 @admin.register(Berita)
 class BeritaAdmin(admin.ModelAdmin):
