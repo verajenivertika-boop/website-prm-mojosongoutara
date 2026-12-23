@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -6,6 +5,7 @@ import Home from './pages/Home';
 import Profil from './pages/Profil';
 import Program from './pages/Program';
 import Berita from './pages/Berita';
+import BeritaDetail from './pages/BeritaDetail';
 import Agenda from './pages/Agenda';
 import Kontak from './pages/Kontak';
 import VisiMisi from './pages/VisiMisi';
@@ -22,6 +22,7 @@ export default function App() {
             <Route path="/profil" element={<Profil />} />
             <Route path="/program" element={<Program />} />
             <Route path="/berita" element={<Berita />} />
+            <Route path="/berita/:slug" element={<BeritaDetail />} />
             <Route path="/agenda" element={<Agenda />} />
             <Route path="/kontak" element={<Kontak />} />
           </Routes>

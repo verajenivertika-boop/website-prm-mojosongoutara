@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import api from '../services/api';
 
 export default function Berita() {
@@ -31,7 +32,13 @@ export default function Berita() {
           {beritaList.map((item) => (
             <article key={item.id} className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm flex flex-col">
               {item.gambar && (
-                <img src={item.gambar} alt={item.judul} className="w-full h-48 object-cover" />
+                <Link to={`/berita/${item.slug}`} className="block overflow-hidden">
+                  <img
+                    src={item.gambar}
+                    alt={item.judul}
+                    className="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                  />
+                </Link>
               )}
               <div className="p-6 flex-1 flex flex-col">
                 <p className="text-xs text-emerald-700 font-semibold mb-1">
@@ -41,8 +48,20 @@ export default function Berita() {
                     year: 'numeric',
                   })}
                 </p>
-                <h2 className="text-lg font-bold text-slate-800 mb-2">{item.judul}</h2>
-                <p className="text-sm text-slate-600 line-clamp-4 flex-1">{item.isi}</p>
+                <h2 className="text-lg font-bold text-slate-800 mb-2">
+                  <Link to={`/berita/${item.slug}`} className="hover:text-emerald-700 transition-colors">
+                    {item.judul}
+                  </Link>
+                </h2>
+                <p className="text-sm text-slate-600 line-clamp-4 flex-1">
+                  {item.ringkasan || item.konten}
+                </p>
+                <Link
+                  to={`/berita/${item.slug}`}
+                  className="mt-4 inline-flex items-center text-sm font-semibold text-emerald-700 hover:underline"
+                >
+                  Baca selengkapnya →
+                </Link>
               </div>
             </article>
           ))}

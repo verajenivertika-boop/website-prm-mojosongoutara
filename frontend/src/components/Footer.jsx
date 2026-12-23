@@ -1,13 +1,20 @@
 export default function Footer() {
   return (
     <footer className="bg-emerald-950 text-emerald-200 mt-16 border-t border-emerald-800">
-      <div className="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-8 text-sm">
-        <div>
-          <h3 className="text-white font-bold text-base mb-2">PRM Mojosongo Utara</h3>
-          <p className="text-emerald-300 leading-relaxed">
-            Pimpinan Ranting Muhammadiyah Mojosongo Utara, Cabang Jebres, Daerah Kota Surakarta.
-            Gerakan dakwah Islam berkemajuan untuk kemaslahatan umat.
-          </p>
+      <div className="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-[1.35fr_1fr_0.9fr] gap-8 text-sm">
+        <div className="flex items-start gap-4">
+          <img
+            src="/Logo_Muhammadiyah.png"
+            alt="Logo Muhammadiyah"
+            className="h-28 w-auto shrink-0 object-contain drop-shadow"
+          />
+          <div>
+            <h3 className="text-white font-bold text-base mb-2">PRM Mojosongo Utara</h3>
+            <p className="text-emerald-300 leading-relaxed">
+              Pimpinan Ranting Muhammadiyah Mojosongo Utara, Cabang Jebres, Daerah Kota Surakarta.
+              Gerakan dakwah Islam berkemajuan untuk kemaslahatan umat.
+            </p>
+          </div>
         </div>
         <div>
           <h3 className="text-white font-bold text-base mb-2">Sekretariat</h3>
