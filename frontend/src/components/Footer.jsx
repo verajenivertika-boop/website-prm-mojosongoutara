@@ -1,3 +1,4 @@
+
 export default function Footer() {
   return (
     <footer className="bg-emerald-950 text-emerald-200 mt-16 border-t border-emerald-800">
@@ -16,10 +17,14 @@ export default function Footer() {
             </p>
           </div>
         </div>
+
         <div>
           <h3 className="text-white font-bold text-base mb-2">Sekretariat</h3>
-          <p className="text-emerald-300">Kelurahan Mojosongo, Kec. Jebres, Kota Surakarta, Jawa Tengah</p>
+          <p className="text-emerald-300">
+            Kelurahan Mojosongo, Kec. Jebres, Kota Surakarta, Jawa Tengah
+          </p>
         </div>
+
         <div>
           <h3 className="text-white font-bold text-base mb-2">Tautan Cepat</h3>
           <ul className="space-y-1 text-emerald-300">
@@ -29,8 +34,17 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <div className="bg-emerald-950/80 border-t border-emerald-900 py-4 text-center text-xs text-emerald-400">
-        © {new Date().getFullYear()} Pimpinan Ranting Muhammadiyah Mojosongo Utara. All rights reserved.
+
+      <div className="border-t border-emerald-900 px-4 py-5 text-center">
+        <p className="text-xs text-emerald-400 mb-2">
+          © {new Date().getFullYear()} Pimpinan Ranting Muhammadiyah Mojosongo Utara.
+          All rights reserved.
+        </p>
+        <p className="text-xs text-emerald-500 leading-relaxed max-w-3xl mx-auto">
+          Website ini dibuat sebagai bagian dari tugas perkuliahan dan
+          hanya digunakan untuk keperluan akademik, bukan merupakan
+          website resmi Pimpinan Ranting Muhammadiyah Mojosongo Utara.
+        </p>
       </div>
     </footer>
   );
