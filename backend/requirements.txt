@@ -1,0 +1,9 @@
+django
+gunicorn
+djangorestframework
+djangorestframework-simplejwt
+django-cors-headers
+drf-spectacular
+cloudinary
+django-cloudinary-storage
+psycopg[binary]
