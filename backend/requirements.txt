@@ -7,3 +7,4 @@ drf-spectacular
 cloudinary
 django-cloudinary-storage
 psycopg[binary]
+Pillow
