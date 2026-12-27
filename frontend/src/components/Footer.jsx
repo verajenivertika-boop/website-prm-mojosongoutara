@@ -1,4 +1,3 @@
-
 export default function Footer() {
   return (
     <footer className="bg-emerald-950 text-emerald-200 mt-16 border-t border-emerald-800">
@@ -44,6 +43,9 @@ export default function Footer() {
           Website ini dibuat sebagai bagian dari tugas perkuliahan dan
           hanya digunakan untuk keperluan akademik, bukan merupakan
           website resmi Pimpinan Ranting Muhammadiyah Mojosongo Utara.
+        </p>
+        <p className="text-[11px] text-emerald-500/90 mt-1">
+          Atribusi: Logo Muhammadiyah digunakan untuk keperluan identifikasi akademik.
         </p>
       </div>
     </footer>
