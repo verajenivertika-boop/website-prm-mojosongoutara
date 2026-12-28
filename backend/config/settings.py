@@ -124,13 +124,21 @@ SPECTACULAR_SETTINGS = {
 }
 
 CORS_ALLOWED_ORIGINS = [
-    o.strip()
+    o.strip().rstrip('/')
     for o in os.environ.get(
         'CORS_ALLOWED_ORIGINS',
         'http://localhost:5173,http://localhost:3000',
     ).split(',')
     if o.strip()
 ]
+
+# Domain web yang selalu diizinkan
+for origin in (
+    'https://www.prmmojosongoutaravertika.my.id',
+    'https://prmmojosongoutaravertika.my.id',
+):
+    if origin not in CORS_ALLOWED_ORIGINS:
+        CORS_ALLOWED_ORIGINS.append(origin)
 
 CSRF_TRUSTED_ORIGINS = [
     o.strip()
