@@ -4,9 +4,9 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-[1.35fr_1fr_0.9fr] gap-8 text-sm">
         <div className="flex items-start gap-4">
           <img
-            src="/Logo_Muhammadiyah.png"
+            src="/Muhammadiyah.svg"
             alt="Logo Muhammadiyah"
-            className="h-28 w-auto shrink-0 object-contain drop-shadow"
+            className="h-28 w-28 max-w-[120px] aspect-square shrink-0 object-contain drop-shadow"
           />
           <div>
             <h3 className="text-white font-bold text-base mb-2">PRM Mojosongo Utara</h3>
@@ -45,7 +45,16 @@ export default function Footer() {
           website resmi Pimpinan Ranting Muhammadiyah Mojosongo Utara.
         </p>
         <p className="text-[11px] text-emerald-500/90 mt-1">
-          Atribusi: Logo Muhammadiyah digunakan untuk keperluan identifikasi akademik.
+          Atribusi: Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, via{" "}
+          <a
+            href="https://commons.wikimedia.org/wiki/File:Muhammadiyah.svg"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-emerald-300"
+          >
+            Wikimedia Commons
+          </a>
+          , lisensi CC BY-SA 4.0.
         </p>
       </div>
     </footer>

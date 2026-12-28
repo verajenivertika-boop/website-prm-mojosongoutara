@@ -1,7 +1,12 @@
 from django.db import models
+from django.utils import timezone
+
 
 class ProfilPRM(models.Model):
-    nama_organisasi = models.CharField(max_length=200, default="Pimpinan Ranting Muhammadiyah Mojosongo Utara")
+    nama_organisasi = models.CharField(
+        max_length=200,
+        default="Pimpinan Ranting Muhammadiyah Mojosongo Utara",
+    )
     sejarah = models.TextField()
     visi = models.TextField()
     misi = models.TextField()
@@ -52,11 +57,12 @@ class Berita(models.Model):
     ringkasan = models.TextField(blank=True)
     konten = models.TextField()
     gambar = models.ImageField(upload_to="berita/", blank=True, null=True)
-    tanggal_publikasi = models.DateTimeField(auto_now_add=True)
+    tanggal_kegiatan = models.DateField(blank=True, null=True)
+    tanggal_publikasi = models.DateTimeField(default=timezone.now)
     is_published = models.BooleanField(default=True)
 
     class Meta:
-        ordering = ["-tanggal_publikasi"]
+        ordering = ["-tanggal_kegiatan", "-tanggal_publikasi"]
         verbose_name_plural = "Berita"
 
     def __str__(self):
