@@ -1,5 +1,5 @@
 from .pagination import BeritaPagination
-from rest_framework import viewsets, permissions, mixins
+from rest_framework import viewsets, permissions, mixins, filters
 from .models import ProfilPRM, Pengurus, LayananProgram, Berita, Agenda, PesanMasyarakat
 from .serializers import (
     ProfilPRMSerializer,
@@ -37,6 +37,8 @@ class BeritaViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAdminOrReadOnly]
     lookup_field = 'slug'
     pagination_class = BeritaPagination
+    filter_backends = [filters.SearchFilter]
+    search_fields = ['judul', 'ringkasan', 'konten']
 
 class AgendaViewSet(viewsets.ModelViewSet):
     queryset = Agenda.objects.all()
