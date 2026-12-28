@@ -30,7 +30,7 @@ export default function Home() {
       try {
         const [profilRes, programRes, agendaRes] = await Promise.all([
           api.get('/profil/'),
-          api.get('/layanan-program/'),
+          api.get('/layanan/'),
           api.get('/agenda/'),
         ]);
         const profilData = Array.isArray(profilRes.data) ? profilRes.data[0] : profilRes.data.results?.[0];
