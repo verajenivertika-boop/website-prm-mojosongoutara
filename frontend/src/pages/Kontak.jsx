@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import api from '../services/api';
 
+const INITIAL_FORM = { nama: '', email: '', subjek: '', pesan: '' };
+
 export default function Kontak() {
-  const [form, setForm] = useState({ nama: '', email: '', subjek: '', pesan: '' });
+  const [form, setForm] = useState(INITIAL_FORM);
   const [status, setStatus] = useState({ type: '', message: '' });
   const [submitting, setSubmitting] = useState(false);
 
@@ -11,18 +13,34 @@ export default function Kontak() {
     setSubmitting(true);
     setStatus({ type: '', message: '' });
 
+    const payload = {
+      nama_pengirim: form.nama.trim(),
+      email_atau_wa: form.email.trim(),
+      subjek: form.subjek.trim(),
+      isi_pesan: form.pesan.trim(),
+    };
+
     try {
-      await api.post('/pesan/', form);
+      await api.post('/pesan/', payload);
       setStatus({
         type: 'success',
         message: 'Terima kasih! Pesan atau aspirasi Anda telah berhasil dikirim ke pengurus PRM Mojosongo Utara.',
       });
-      setForm({ nama: '', email: '', subjek: '', pesan: '' });
+      setForm(INITIAL_FORM);
     } catch (err) {
       console.error('Gagal mengirim pesan:', err);
+      const detail = err.response?.data;
+      const pesanDetail =
+        typeof detail === 'object' && detail !== null
+          ? Object.entries(detail)
+              .map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(', ') : v}`)
+              .join(' | ')
+          : '';
       setStatus({
         type: 'error',
-        message: 'Maaf, terjadi kendala saat mengirim pesan. Pastikan semua kolom terisi dengan benar.',
+        message: pesanDetail
+          ? `Maaf, terjadi kendala saat mengirim pesan (${pesanDetail}).`
+          : 'Maaf, terjadi kendala saat mengirim pesan. Pastikan semua kolom terisi dengan benar.',
       });
     } finally {
       setSubmitting(false);
