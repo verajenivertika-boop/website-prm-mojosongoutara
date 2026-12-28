@@ -45,6 +45,15 @@ class AgendaViewSet(viewsets.ModelViewSet):
     serializer_class = AgendaSerializer
     permission_classes = [IsAdminOrReadOnly]
 
+    def get_queryset(self):
+        queryset = Agenda.objects.all()
+        tanggal = self.request.query_params.get('tanggal')
+
+        if tanggal:
+            queryset = queryset.filter(tanggal_mulai__date=tanggal)
+
+        return queryset
+
 class PesanMasyarakatViewSet(mixins.CreateModelMixin, mixins.ListModelMixin, viewsets.GenericViewSet):
     queryset = PesanMasyarakat.objects.all()
     serializer_class = PesanMasyarakatSerializer
