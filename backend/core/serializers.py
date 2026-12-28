@@ -1,6 +1,16 @@
 from rest_framework import serializers
 from .models import ProfilPRM, Pengurus, LayananProgram, Berita, Agenda, PesanMasyarakat
 
+class SafeImageField(serializers.ImageField):
+    def to_representation(self, value):
+        if not value:
+            return None
+        try:
+            return value.url
+        except Exception:
+            return None
+
+
 class ProfilPRMSerializer(serializers.ModelSerializer):
     class Meta:
         model = ProfilPRM
@@ -12,6 +22,7 @@ class PengurusSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 class LayananProgramSerializer(serializers.ModelSerializer):
+    gambar = SafeImageField(required=False, allow_null=True)
     class Meta:
         model = LayananProgram
         fields = '__all__'
