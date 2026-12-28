@@ -9,3 +9,4 @@ django-cloudinary-storage
 psycopg[binary]
 Pillow
 whitenoise
+dj-database-url
