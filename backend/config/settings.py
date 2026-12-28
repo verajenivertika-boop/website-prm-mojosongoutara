@@ -25,8 +25,7 @@ ALLOWED_HOSTS = [
     for h in os.environ.get('ALLOWED_HOSTS', '').split(',')
     if h.strip()
 ]
-if DEBUG and not ALLOWED_HOSTS:
-    ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+ALLOWED_HOSTS += ['localhost', '127.0.0.1']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
