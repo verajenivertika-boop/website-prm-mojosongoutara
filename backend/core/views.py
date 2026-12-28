@@ -1,4 +1,5 @@
-from rest_framework import viewsets, permissions, mixins
+from .pagination import BeritaPagination
+from rest_framework import viewsets, permissions, mixins, filters
 from .models import ProfilPRM, Pengurus, LayananProgram, Berita, Agenda, PesanMasyarakat
 from .serializers import (
     ProfilPRMSerializer,
@@ -35,11 +36,23 @@ class BeritaViewSet(viewsets.ModelViewSet):
     serializer_class = BeritaSerializer
     permission_classes = [IsAdminOrReadOnly]
     lookup_field = 'slug'
+    pagination_class = BeritaPagination
+    filter_backends = [filters.SearchFilter]
+    search_fields = ['judul', 'ringkasan', 'konten']
 
 class AgendaViewSet(viewsets.ModelViewSet):
     queryset = Agenda.objects.all()
     serializer_class = AgendaSerializer
     permission_classes = [IsAdminOrReadOnly]
+
+    def get_queryset(self):
+        queryset = Agenda.objects.all()
+        tanggal = self.request.query_params.get('tanggal')
+
+        if tanggal:
+            queryset = queryset.filter(tanggal_mulai__date=tanggal)
+
+        return queryset
 
 class PesanMasyarakatViewSet(mixins.CreateModelMixin, mixins.ListModelMixin, viewsets.GenericViewSet):
     queryset = PesanMasyarakat.objects.all()
