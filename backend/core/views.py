@@ -1,3 +1,4 @@
+from .pagination import BeritaPagination
 from rest_framework import viewsets, permissions, mixins
 from .models import ProfilPRM, Pengurus, LayananProgram, Berita, Agenda, PesanMasyarakat
 from .serializers import (
@@ -35,6 +36,7 @@ class BeritaViewSet(viewsets.ModelViewSet):
     serializer_class = BeritaSerializer
     permission_classes = [IsAdminOrReadOnly]
     lookup_field = 'slug'
+    pagination_class = BeritaPagination
 
 class AgendaViewSet(viewsets.ModelViewSet):
     queryset = Agenda.objects.all()
