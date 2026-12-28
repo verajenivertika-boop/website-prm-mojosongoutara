@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16-alpine
+    # ...
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    # ...
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /api
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - static_volume:/app/staticfiles:ro
+      - media_volume:/app/media:ro
+    depends_on:
+      backend:
+        condition: service_started
+
+volumes:
+  postgres_data:
+  static_volume:
+  media_volume:
