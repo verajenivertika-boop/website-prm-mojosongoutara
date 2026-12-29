@@ -1,8 +1,5 @@
-
+```jsx
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-
-import Login from './pages/admin/Login';
-import Dashboard from './pages/admin/Dashboard';
 
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -15,6 +12,9 @@ import BeritaDetail from './pages/BeritaDetail';
 import Agenda from './pages/Agenda';
 import Kontak from './pages/Kontak';
 import VisiMisi from './pages/VisiMisi';
+
+import Login from './pages/admin/Login';
+import Dashboard from './pages/admin/Dashboard';
 
 export default function App() {
   return (
@@ -33,6 +33,7 @@ export default function App() {
             <Route path="/agenda" element={<Agenda />} />
             <Route path="/kontak" element={<Kontak />} />
 
+            <Route path="/kelola" element={<Login />} />
             <Route path="/admin/login" element={<Login />} />
             <Route path="/admin/dashboard" element={<Dashboard />} />
           </Routes>
@@ -43,3 +44,4 @@ export default function App() {
     </BrowserRouter>
   );
 }
+```
