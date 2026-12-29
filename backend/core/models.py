@@ -72,6 +72,7 @@ class Berita(models.Model):
 class Agenda(models.Model):
     judul = models.CharField(max_length=200)
     deskripsi = models.TextField(blank=True)
+    gambar = models.ImageField(upload_to="agenda/", blank=True, null=True)
     tanggal_mulai = models.DateTimeField()
     tanggal_selesai = models.DateTimeField(blank=True, null=True)
     lokasi = models.CharField(max_length=200)

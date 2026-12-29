@@ -1,6 +1,17 @@
 import { useEffect, useState } from 'react';
 import api from '../services/api';
 
+const formatTanggal = (nilai) =>
+  new Date(nilai).toLocaleDateString('id-ID', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+    timeZone: 'Asia/Jakarta',
+  });
+
+const formatJam = (nilai) =>
+  new Date(nilai).toLocaleTimeString('id-ID', {
+    hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta',
+  });
+
 export default function Agenda() {
   const [agendas, setAgendas] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -29,10 +40,13 @@ export default function Agenda() {
       ) : (
         <div className="space-y-4">
           {agendas.map((item) => (
-            <div key={item.id} className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div>
+            <div key={item.id} className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col md:flex-row md:items-center gap-4">
+              {item.gambar && (
+                <img src={item.gambar} alt={item.judul} className="w-full md:w-48 h-40 md:h-32 object-cover rounded-lg shrink-0" />
+              )}
+              <div className="flex-1">
                 <span className="inline-block text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded mb-2">
-                  📅 {item.tanggal} {item.waktu ? `• ${item.waktu}` : ''}
+                  📅 {formatTanggal(item.tanggal_mulai)} • {formatJam(item.tanggal_mulai)} WIB
                 </span>
                 <h2 className="text-xl font-bold text-slate-800">{item.judul}</h2>
                 <p className="text-sm text-slate-600 mt-1">{item.deskripsi}</p>
