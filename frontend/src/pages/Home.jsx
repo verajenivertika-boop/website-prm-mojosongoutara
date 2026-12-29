@@ -2,11 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
 
-// Ganti dengan foto dari PRM nanti, misalnya:
-// import heroImage from '../assets/hero-prm.jpg';
-// const HERO_IMAGE = heroImage;
-const HERO_IMAGE =
-  'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1920&q=80';
+const HERO_IMAGE = '/hero.jpg';
 
 // Efek tombol & kartu: naik halus saat di-hover, menyusut saat ditekan.
 const smooth =
@@ -18,6 +14,14 @@ const ringkasan = [
   { nilai: 'AUM', ket: 'Sosial & Pendidikan', warna: 'bg-teal-100 text-teal-800 hover:bg-teal-200/70' },
   { nilai: 'Surakarta', ket: 'Kec. Jebres', warna: 'bg-sky-100 text-sky-800 hover:bg-sky-200/70' },
 ];
+
+const formatTanggal = (nilai) =>
+  new Date(nilai).toLocaleDateString('id-ID', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Asia/Jakarta',
+  });
 
 export default function Home() {
   const [profil, setProfil] = useState(null);
@@ -64,7 +68,7 @@ export default function Home() {
       <section className="relative min-h-[560px] flex items-center text-white overflow-hidden">
         <img
           src={HERO_IMAGE}
-          alt="Arsitektur masjid"
+          alt="Pengukuhan Pimpinan Ranting Muhammadiyah se-Cabang Jebres"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
         {/* Overlay lebih tipis dan lebih hijau-cerah supaya foto tetap terlihat */}
@@ -179,7 +183,7 @@ export default function Home() {
                   key={agenda.id}
                   className={`${smooth} cursor-pointer bg-white border-l-4 border-amber-400 hover:border-emerald-400 rounded-2xl p-6 shadow-md hover:shadow-xl`}
                 >
-                  <p className="text-xs font-bold text-amber-700 mb-1.5">{agenda.tanggal}</p>
+                  <p className="text-xs font-bold text-amber-700 mb-1.5">{formatTanggal(agenda.tanggal_mulai)}</p>
                   <h3 className="text-lg font-bold text-slate-900 mb-1.5">{agenda.judul}</h3>
                   <p className="text-xs font-semibold text-emerald-700 mb-2">{agenda.lokasi}</p>
                   <p className="text-sm text-slate-600 line-clamp-2 leading-relaxed">{agenda.deskripsi}</p>
