@@ -1,5 +1,4 @@
-```jsx
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+﻿import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -21,7 +20,6 @@ export default function App() {
     <BrowserRouter>
       <div className="min-h-screen flex flex-col bg-gradient-to-b from-emerald-50 via-white to-amber-50/60 text-slate-900">
         <Navbar />
-
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<Home />} />
@@ -32,16 +30,13 @@ export default function App() {
             <Route path="/berita/:slug" element={<BeritaDetail />} />
             <Route path="/agenda" element={<Agenda />} />
             <Route path="/kontak" element={<Kontak />} />
-
             <Route path="/kelola" element={<Login />} />
             <Route path="/admin/login" element={<Login />} />
             <Route path="/admin/dashboard" element={<Dashboard />} />
           </Routes>
         </main>
-
         <Footer />
       </div>
     </BrowserRouter>
   );
 }
-```
