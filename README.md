@@ -42,21 +42,19 @@ Website resmi Pimpinan Ranting Muhammadiyah (PRM) Mojosongo Utara yang dikembang
 ## Struktur Project
 
 ```text
-website-prm-kelompok/
+website-prm-mojosongoutara/
 ├── backend/
 │   ├── config/
 │   ├── core/
 │   ├── manage.py
 │   ├── requirements.txt
 │   └── Dockerfile
-│
 ├── frontend/
 │   ├── public/
 │   ├── src/
 │   ├── package.json
 │   ├── nginx.conf
 │   └── Dockerfile
-│
 ├── compose.yaml
 └── README.md
 ```
@@ -80,7 +78,7 @@ cd website-prm-mojosongoutara
 docker compose up --build -d
 ```
 
-Perintah tersebut akan membangun dan menjalankan tiga container:
+Perintah tersebut akan menjalankan tiga container:
 - Frontend React dengan Nginx
 - Backend Django
 - Database PostgreSQL
@@ -130,7 +128,7 @@ Masuk ke folder backend:
 cd backend
 ```
 
-Aktifkan virtual environment, lalu instal dependensi:
+Instal dependensi:
 
 ```bash
 pip install -r requirements.txt
@@ -155,51 +153,3 @@ http://127.0.0.1:8000/
 ```
 
 ### Frontend React
-
-Buka terminal baru:
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Frontend berjalan pada:
-
-```text
-http://localhost:5173/
-```
-
-## API Endpoint
-
-Backend menyediakan beberapa endpoint API, antara lain:
-
-| Endpoint | Keterangan |
-|---|---|
-| `/api/profil/` | Data profil PRM |
-| `/api/pengurus/` | Data pengurus |
-| `/api/layanan/` | Data kegiatan dan program |
-| `/api/berita/` | Data berita |
-| `/api/agenda/` | Data agenda |
-| `/api/pesan/` | Pesan masyarakat |
-| `/api/token/` | Autentikasi JWT |
-| `/api/token/refresh/` | Refresh token |
-
-Dokumentasi API dapat diakses melalui `/api/docs/`.
-
-## Deployment
-
-Project menggunakan pemisahan layanan frontend dan backend:
-- Frontend di-deploy melalui Vercel.
-- Backend di-deploy melalui Railway.
-- Docker Compose digunakan untuk menjalankan frontend, backend, dan PostgreSQL dalam lingkungan lokal.
-
-Database Docker bersifat terpisah dari database deployment online. Data yang dimasukkan secara lokal tidak otomatis masuk ke database online, begitu juga sebaliknya.
-
-## Pengembang
-
-Project ini dikembangkan sebagai tugas pembangunan website PRM/AUM menggunakan Django REST Framework dan React.
-
-Repository GitHub:
-
-https://github.com/verajenivertika-boop/website-prm-mojosongoutara
